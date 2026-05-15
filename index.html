@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maison Sucré | Confeitaria Artesanal</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: 'Segoe UI', sans-serif;
+      background:#fffaf8;
+      color:#4b3832;
+      line-height:1.6;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid #f0dede;
+      z-index:1000;
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 0;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:#d16b86;
+      letter-spacing:1px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#4b3832;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#d16b86;
+    }
+
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:40px;
+      background:
+      linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+      url('https://images.unsplash.com/photo-1519869325930-281384150729?q=80&w=1600&auto=format&fit=crop') center/cover;
+      color:white;
+    }
+
+    .hero-content{
+      max-width:800px;
+    }
+
+    .hero h1{
+      font-size:68px;
+      margin-bottom:20px;
+      font-weight:700;
+    }
+
+    .hero p{
+      font-size:22px;
+      margin-bottom:35px;
+      opacity:0.95;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:16px 36px;
+      background:#d16b86;
+      color:white;
+      text-decoration:none;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#bb5974;
+      transform:translateY(-2px);
+    }
+
+
+    section{
+      padding:110px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:42px;
+      margin-bottom:60px;
+      color:#d16b86;
+    }
+
+    .about-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .about-text h3{
+      font-size:30px;
+      margin-bottom:20px;
+    }
+
+    .about-text p{
+      margin-bottom:20px;
+      color:#5f4d48;
+      font-size:17px;
+    }
+
+
+    .products{
+      background:#fff1f4;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .card img{
+      width:100%;
+      height:260px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:28px;
+    }
+
+    .card-content h3{
+      margin-bottom:10px;
+      color:#d16b86;
+      font-size:24px;
+    }
+
+    .card-content p{
+      color:#666;
+      margin-bottom:20px;
+    }
+
+    .price{
+      font-size:24px;
+      font-weight:bold;
+    }
+
+
+    .testimonials{
+      background:white;
+    }
+
+    .testimonial-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .testimonial{
+      background:#fff8f6;
+      padding:35px;
+      border-radius:18px;
+      border:1px solid #f1dede;
+    }
+
+    .testimonial p{
+      margin-bottom:20px;
+      color:#5f4d48;
+    }
+
+    .testimonial strong{
+      color:#d16b86;
+    }
+
+    .contact{
+      background:#4b3832;
+      color:white;
+    }
+
+    .contact .section-title{
+      color:white;
+    }
+
+    .contact-content{
+      text-align:center;
+      max-width:700px;
+      margin:auto;
+    }
+
+    .contact-content p{
+      margin:15px 0;
+      font-size:18px;
+    }
+
+    .contact .btn{
+      margin-top:30px;
+      background:white;
+      color:#4b3832;
+    }
+
+    .contact .btn:hover{
+      background:#f5d7df;
+    }
+
+
+    footer{
+      background:#352622;
+      color:#d9c9c3;
+      text-align:center;
+      padding:30px 20px;
+      font-size:15px;
+    }
+
+    @media(max-width:768px){
+
+      .navbar{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        gap:18px;
+      }
+
+      .hero h1{
+        font-size:44px;
+      }
+
+      .hero p{
+        font-size:18px;
+      }
+
+      .about-content{
+        grid-template-columns:1fr;
+      }
+
+      .section-title{
+        font-size:34px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+
+  <header>
+    <div class="container navbar">
+
+      <div class="logo">
+        Maison Sucré
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Nossa História</a></li>
+          <li><a href="#produtos">Especialidades</a></li>
+          <li><a href="#depoimentos">Clientes</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <section class="hero" id="inicio">
+
+      <div class="hero-content">
+
+        <h1>Doces feitos para momentos especiais</h1>
+
+        <p>
+          Bolos artesanais, sobremesas finas e doces exclusivos preparados diariamente
+          em nossa confeitaria no coração da cidade.
+        </p>
+
+        <a href="#produtos" class="btn">
+          Conheça Nosso Cardápio
+        </a>
+
+      </div>
+
+    </section>
+
+    <section class="about" id="sobre">
+
+      <div class="container">
+
+        <h2 class="section-title">
+          Nossa História
+        </h2>
+
+        <div class="about-content">
+
+          <img
+            src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?q=80&w=1200&auto=format&fit=crop"
+            alt="Equipe da confeitaria"
+          >
+
+          <div class="about-text">
+
+            <h3>
+              Tradição, carinho e confeitaria artesanal
+            </h3>
+
+            <p>
+              A Maison Sucré nasceu em 2018, quando a chef confeiteira
+              Mariana Valença começou a produzir bolos sob encomenda em casa
+              para amigos e familiares.
+            </p>
+
+            <p>
+              O sucesso das receitas artesanais rapidamente transformou o pequeno
+              ateliê em uma confeitaria aconchegante conhecida pelos sabores delicados,
+              ingredientes frescos e atendimento próximo.
+            </p>
+
+            <p>
+              Hoje atendemos aniversários, casamentos, cafés especiais e clientes
+              apaixonados por doces bem feitos — sempre mantendo o cuidado artesanal
+              em cada detalhe.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="products" id="produtos">
+
+      <div class="container">
+
+        <h2 class="section-title">
+          Nossas Especialidades
+        </h2>
+
+        <div class="cards">
+
+          <div class="card">
+
+            <img
+              src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1200&auto=format&fit=crop"
+              alt="Bolo de chocolate artesanal"
+            >
+
+            <div class="card-content">
+
+              <h3>Bolo Belga de Chocolate</h3>
+
+              <p>
+                Massa úmida de chocolate 50% cacau com recheio cremoso e cobertura artesanal.
+              </p>
+
+              <div class="price">
+                R$ 129
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="card">
+
+            <img
+              src="https://images.unsplash.com/photo-1559622214-f8a9850965bb?q=80&w=1200&auto=format&fit=crop"
+              alt="Cupcakes gourmet"
+            >
+
+            <div class="card-content">
+
+              <h3>Cupcakes Gourmet</h3>
+
+              <p>
+                Sabores exclusivos preparados diariamente com decoração delicada.
+              </p>
+
+              <div class="price">
+                R$ 16
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="card">
+
+            <img
+              src="https://images.unsplash.com/photo-1519869325930-281384150729?q=80&w=1200&auto=format&fit=crop"
+              alt="Torta de frutas vermelhas"
+            >
+
+            <div class="card-content">
+
+              <h3>Torta de Frutas Vermelhas</h3>
+
+              <p>
+                Creme leve de baunilha com frutas frescas selecionadas diariamente.
+              </p>
+
+              <div class="price">
+                R$ 98
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="testimonials" id="depoimentos">
+
+      <div class="container">
+
+        <h2 class="section-title">
+          O que nossos clientes dizem
+        </h2>
+
+        <div class="testimonial-grid">
+
+          <div class="testimonial">
+
+            <p>
+              “Os doces da Maison Sucré fizeram toda diferença no meu casamento.
+              Além de lindos, estavam simplesmente perfeitos.”
+            </p>
+
+            <strong>
+              — Fernanda Oliveira
+            </strong>
+
+          </div>
+
+          <div class="testimonial">
+
+            <p>
+              “Ambiente aconchegante, atendimento excelente e os melhores cupcakes
+              que já provei.”
+            </p>
+
+            <strong>
+              — Rafael Mendes
+            </strong>
+
+          </div>
+
+          <div class="testimonial">
+
+            <p>
+              “Virou parada obrigatória nos finais de semana. O bolo de chocolate
+              é incrível.”
+            </p>
+
+            <strong>
+              — Camila Rocha
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="contact" id="contato">
+
+      <div class="container">
+
+        <h2 class="section-title">
+          Faça sua encomenda
+        </h2>
+
+        <div class="contact-content">
+
+          <p>
+            📍 Rua Aurora, 214 — Vila Mariana, São Paulo
+          </p>
+
+          <p>
+            ☎️ (11) 99872-4418
+          </p>
+
+          <p>
+            ✉️ contato@maisonsucre.com.br
+          </p>
+
+          <p>
+            🕒 Segunda a Sábado • 09h às 19h
+          </p>
+
+          <a href="#" class="btn">
+            Solicitar Orçamento
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer>
+
+    <p>
+      © 2026 Maison Sucré Confeitaria Artesanal • Todos os direitos reservados.
+    </p>
+
+  </footer>
+
+</body>
+</html>
